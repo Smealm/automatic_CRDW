@@ -92,7 +92,7 @@ then on. Deleted and renamed folders are updated the same way.
 ## Performance
 
 Measured on a real, heavily modded install — **182,695 files, 12,743 folders, 60.9 GB** under
-`Data\`, with 7 of the 8 loose folders present:
+`Data\`, with all seven loose-file folders present:
 
 | Situation | Decision time |
 |---|---|
