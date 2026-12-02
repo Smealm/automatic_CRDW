@@ -62,13 +62,22 @@ exactly as it was, and if the line already holds the right value the file is not
 Windows keeps a change journal for every NTFS drive: a running receipt tape of every file and
 folder that was created, changed, renamed or deleted. Each entry on the tape has a sequence number.
 
+CRDW builds one cache file per loose-file folder the game walks at startup, so the set of folders
+CRDW caches is easy to see: `textures`, `meshes`, `interface`, `music`, `sound`, `scripts`,
+`strings` — seven cache files on a typical install. The plugin tracks exactly those, and also
+`grass`, which some setups have and which costs nothing to watch.
+
 The plugin writes its own small state file that remembers two things: the last sequence number it
-had seen, and the identity of the folders it cares about — the eight loose-file folders CRDW uses:
-`textures`, `meshes`, `interface`, `music`, `sound`, `scripts`, `strings`, `grass`.
+had seen, and the identity of those folders.
 
 Next launch it asks: *"show me everything recorded after number N."* If any of those entries is
 about one of those folders or a file inside one, something changed and CRDW must rebuild. Entries
 about anything else — save games, config files, logs, other mods' data — are ignored.
+
+This is not the whole `Data` folder on purpose. Everything else at the top of `Data` (`Source`,
+`skse`, `Shaders`, `LODSettings`, `ShaderCache`, DynDOLOD output, mod tools' folders) produces no
+CRDW cache file, so a change there cannot make the caches stale. Watching it would only spend a
+CRDW rebuild for nothing.
 
 That is why it is fast: reading the tape is a lookup, not a walk. Walking 182,000 files takes
 seconds; asking the journal what changed takes under a millisecond. The one and only full walk

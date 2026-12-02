@@ -1,8 +1,9 @@
 #pragma once
 // cwj_core.h - the CRDW change-journal detector.
 //
-// Answers one question at launch: are the loose files under Data\ (the eight
-// directories CRDW caches) different from when the cache was built?
+// Answers one question at launch: are the loose files under Data\ (the
+// directories CRDW caches: textures, meshes, interface, music, sound, scripts,
+// strings, plus grass) different from when the cache was built?
 //   yes -> Mode=s:CACHE   (CRDW rebuilds)
 //   no  -> Mode=s:LOAD    (CRDW loads the existing cache)
 //
